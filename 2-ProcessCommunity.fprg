@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+<attributes>
+<attribute name="name" value="2-ProcessCommunity"/>
+<attribute name="authors" value="Henry"/>
+<attribute name="about" value=""/>
+<attribute name="saved" value=""/>
+</attributes>
+<function name="Main" type="None" variable="">
+<parameters>
+</parameters>
+<body>
+<declare name="community" type="String" array="False" size=""/>
+<declare name="rain" type="Real" array="False" size=""/>
+<declare name="water" type="Real" array="False" size=""/>
+<declare name="reports" type="Integer" array="False" size=""/>
+<declare name="risk" type="String" array="False" size=""/>
+<output expression='"Community name:"' newline="True"/>
+<input variable="community"/>
+<assign variable="rain" expression="-1"/>
+<while expression="rain &lt; 0">
+<output expression='"Rainfall in mm:"' newline="True"/>
+<input variable="rain"/>
+</while>
+<assign variable="water" expression="-1"/>
+<while expression="water &lt; 0">
+<output expression='"Water level in metres:"' newline="True"/>
+<input variable="water"/>
+</while>
+<assign variable="reports" expression="-1"/>
+<while expression="reports &lt; 0">
+<output expression='"Number of flood reports:"' newline="True"/>
+<input variable="reports"/>
+</while>
+<if expression="rain &gt;= 100 || water &gt;= 1.5 || (rain &gt;= 50 &amp;&amp; reports &gt;= 3)">
+<then>
+<assign variable="risk" expression='"HIGH"'/>
+</then>
+<else>
+<if expression="rain &gt;= 50 || water &gt;= 1.0 || reports &gt;= 3">
+<then>
+<assign variable="risk" expression='"MEDIUM"'/>
+</then>
+<else>
+<assign variable="risk" expression='"LOW"'/>
+</else>
+</if>
+</else>
+</if>
+<output expression='community &amp; " risk: " &amp; risk' newline="True"/>
+<if expression='risk == "HIGH"'>
+<then>
+<output expression='"DANGER: Flood risk in " &amp; community &amp; ". Move to higher ground now."' newline="True"/>
+<output expression='"Disaster officer notified."' newline="True"/>
+</then>
+<else>
+<if expression='risk == "MEDIUM"'>
+<then>
+<output expression='"WARNING: Possible flooding in " &amp; community &amp; ". Stay alert."' newline="True"/>
+</then>
+<else>
+<output expression='"No SMS needed."' newline="True"/>
+</else>
+</if>
+</else>
+</if>
+<output expression='"Record saved."' newline="True"/>
+</body>
+</function>
+</flowgorithm>
