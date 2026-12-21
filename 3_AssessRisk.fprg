@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="SaloneFloodAlert"/>
+        <attribute name="authors" value="SaloneFloodAlert Student"/>
+        <attribute name="about" value="Flood Early Warning and Community Reporting System for Freetown"/>
+        <attribute name="saved" value="2026-12-21 09:32:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="rain, water" type="Real" array="False" size=""/>
+            <declare name="reports" type="Integer" array="False" size=""/>
+            <declare name="risk" type="String" array="False" size=""/>
+            <output expression="&quot;Enter rainfall in last 24h (mm): &quot;" newline="True"/>
+            <input variable="rain"/>
+            <output expression="&quot;Enter water level (m): &quot;" newline="True"/>
+            <input variable="water"/>
+            <output expression="&quot;Enter number of unique flood reports: &quot;" newline="True"/>
+            <input variable="reports"/>
+            <assign variable="risk" expression="AssessRisk(rain, water, reports)"/>
+            <output expression="&quot;Assessed Flood Risk Level: &quot; &amp; risk" newline="True"/>
+        </body>
+    </function>
+    <function name="AssessRisk" type="String" variable="risk">
+        <parameters>
+            <parameter name="rain" type="Real" array="False"/>
+            <parameter name="water" type="Real" array="False"/>
+            <parameter name="reports" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="risk" type="String" array="False" size=""/>
+            <if expression="rain &gt;= 100.0 OR water &gt;= 1.5 OR (rain &gt;= 50.0 AND reports &gt;= 3)">
+                <then>
+                    <assign variable="risk" expression="&quot;HIGH&quot;"/>
+                </then>
+                <else>
+                    <if expression="rain &gt;= 50.0 OR water &gt;= 1.0 OR reports &gt;= 3">
+                        <then>
+                            <assign variable="risk" expression="&quot;MEDIUM&quot;"/>
+                        </then>
+                        <else>
+                            <assign variable="risk" expression="&quot;LOW&quot;"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
