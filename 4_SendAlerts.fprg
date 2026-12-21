@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="SaloneFloodAlert"/>
+        <attribute name="authors" value="SaloneFloodAlert Student"/>
+        <attribute name="about" value="Flood Early Warning and Community Reporting System for Freetown"/>
+        <attribute name="saved" value="2026-12-21 09:32:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="community, message" type="String" array="False" size=""/>
+            <output expression="&quot;Enter community name: &quot;" newline="True"/>
+            <input variable="community"/>
+            <output expression="&quot;Enter alert message: &quot;" newline="True"/>
+            <input variable="message"/>
+            <call expression="SendAlerts(community, message)"/>
+        </body>
+    </function>
+    <function name="SendAlerts" type="None" variable="">
+        <parameters>
+            <parameter name="community" type="String" array="False"/>
+            <parameter name="message" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="residentCount, i, tries" type="Integer" array="False" size=""/>
+            <declare name="sent" type="Boolean" array="False" size=""/>
+            <declare name="smsStatus" type="String" array="False" size=""/>
+            <output expression="&quot;Alert Message: &quot; &amp; message" newline="True"/>
+            <output expression="&quot;Enter number of residents to notify in &quot; &amp; community &amp; &quot;: &quot;" newline="True"/>
+            <input variable="residentCount"/>
+            <for variable="i" start="1" end="residentCount" direction="inc" step="1">
+                <assign variable="sent" expression="false"/>
+                <assign variable="tries" expression="0"/>
+                <while expression="NOT sent AND tries &lt; 3">
+                    <assign variable="tries" expression="tries + 1"/>
+                    <output expression="&quot;Sending SMS to Resident &quot; &amp; i &amp; &quot; (Attempt &quot; &amp; tries &amp; &quot;). Did it succeed? (Y/N): &quot;" newline="True"/>
+                    <input variable="smsStatus"/>
+                    <if expression="smsStatus == &quot;Y&quot; OR smsStatus == &quot;y&quot;">
+                        <then>
+                            <assign variable="sent" expression="true"/>
+                        </then>
+                        <else/>
+                    </if>
+                </while>
+                <if expression="NOT sent">
+                    <then>
+                        <output expression="&quot;Follow-up needed: Resident &quot; &amp; i &amp; &quot; in &quot; &amp; community &amp; &quot; not reached.&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
